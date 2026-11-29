@@ -8,7 +8,9 @@ Phases is a LUNA add-on that brings Rea-Sixty's Favourites workflow from REAPER 
 
 ## Install
 
-**[Download the latest release](https://github.com/midfield23/Phases/releases/latest)**, then double-click `Phases-v0.1.1.lunaaddon`. LUNA installs it.
+**[Download the latest release](https://github.com/midfield23/Phases/releases/latest)**, then double-click `Phases-v0.1.2.lunaaddon`. LUNA installs it.
+
+**Upgrading from 0.1.1?** Version 0.1.2 has a new add-on ID, so LUNA treats it as a new add-on. Remove the old Phases from **Add Ons**, then install this one. Values Phases remembered in your sessions carry over. Re-add your favourites with **+**.
 
 In LUNA, open **Add Ons → Phases**. It opens in the side panel next to the Mixer and Timeline, or in its own window.
 
@@ -33,7 +35,7 @@ Each row has its own insert, its own favourites and its own A/B.
 
 72 plugins are mapped, including UAD (1176s, LA-2As, Pultecs, Neve 1073, API and SSL strips, Fairchilds, Manley and more), SSL Native, Brainworx, FabFilter, Soundtoys, Klanghelm, Tokyo Dawn Labs, Harrison, Sonimus and others. See [`maps/`](maps) for the full list.
 
-To pick your favourites, edit `favorites.json` and rebuild (see [Building from source](#building-from-source)). Want a plugin added? [Open an issue](https://github.com/midfield23/Phases/issues).
+**Pick your favourites in the panel:** click **+** on a row and choose up to eight plugins. A plugin without a map can still be a favourite, but its settings won't carry. Want a plugin mapped? [Open an issue](https://github.com/midfield23/Phases/issues).
 
 ## How it works
 
@@ -58,7 +60,7 @@ node tools/build-addon.mjs                            # assemble ./addon from li
 node ~/luna-builder-sdk/dist/cli.js install addon     # once: links ./addon into LUNA's Add Ons
 ```
 
-Re-run `build-addon` after you measure a table, add a map or edit `favorites.json`, then close and reopen the panel.
+Re-run `build-addon` after you measure a table or add a map, then close and reopen the panel. `favorites.json` only sets the favourites a fresh install starts with.
 
 ### Adding a plugin
 
@@ -69,7 +71,7 @@ Re-run `build-addon` after you measure a table, add a map or edit `favorites.jso
      prints every switch label it finds. If it says FIX THE MAP, correct the map's `states`.
    - Real-mode plugins: `node tools/measure-ends.mjs --track Probe --plugin API`
      records the ends of each knob's range in the map's `"ends"`, so a value just past a knob's range goes to the nearer end without a search during a swap.
-3. **Add it to your favourites** in `favorites.json`. The `eq` and `dyn` (compressor) lists are in cycle order. An older single `cs` list is used for both rows.
+3. **Optionally, make it a starting favourite** in `favorites.json`. The `eq` and `dyn` (compressor) lists are in cycle order. An older single `cs` list is used for both rows.
 
 ### Command-line swaps
 
@@ -92,9 +94,14 @@ The Terminal tools keep remembered values in `.state/`, separate from the panel'
 
 - A swap is **two undo steps**: one for loading the plugin, one for setting the values. LUNA groups its updates inside an edit, so Phases can't wait for the new plugin's controls within a single step.
 - A compare uses a free insert slot until you keep one.
+- **Favourites reset when you update or reinstall Phases.** LUNA gives each install of an add-on fresh browser storage, and that's where the favourites list lives. Values remembered for your tracks are saved in the session and aren't affected.
 - Bus compressors aren't covered yet. Rea-Sixty numbers them separately.
-- Imported Rea-Sixty drafts: the API Vision map sends the HF/HMF EQ controls to the filter knobs, and the Model N map swaps its filters and points the gate controls at compressor knobs. The importer marks these with CHECK notes.
+- `maps/drafts/` holds unfinished maps imported from Rea-Sixty. They aren't in the add-on. Known problems, marked with CHECK notes: the API Vision draft sends the HF/HMF EQ controls to the filter knobs, and the Model N draft swaps its filters and points the gate controls at compressor knobs.
+
+## Licence
+
+Phases is free software under the [GNU General Public License v3.0](LICENSE). See [NOTICE](NOTICE) for trademarks and credits. The `.lunaaddon` also includes UA's LUNA Builder SDK bundle, which is under the Apache License 2.0. Its `LICENSE` and `NOTICE` ship beside it in `vendor/`.
 
 ## Credits
 
-Inspired by Rea-Sixty and its Favourites feature. Built with [UA's LUNA Builder SDK](https://github.com/uaudio-labs/luna-builder-sdk). Made by John Mulholland at [Tobacco Road Studios](https://tobaccoroadstudios.com).
+Inspired by Frank Acklin's Rea-Sixty and its Favourites feature. Phases is a separate implementation and contains no Rea-Sixty code. Built with [UA's LUNA Builder SDK](https://github.com/uaudio-labs/luna-builder-sdk). Made by John Mulholland at [Tobacco Road Studios](https://tobaccoroadstudios.com).

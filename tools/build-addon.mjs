@@ -63,11 +63,19 @@ if (!existsSync(bundle)) {
   process.exit(1);
 }
 copyFileSync(bundle, join(OUT, 'vendor', 'luna.global.js'));
+// Licences: Phases is GPL-3.0; the SDK bundle is Apache-2.0 and its LICENSE and NOTICE
+// must travel with it (Apache-2.0 §4, LUNA Builder SDK Supplemental Terms §5(a)(i)).
+for (const f of ['LICENSE', 'NOTICE']) copyFileSync(join(ROOT, f), join(OUT, f));
+for (const f of ['LICENSE', 'NOTICE']) {
+  const src = join(SDK, f);
+  if (!existsSync(src)) { console.error(`No ${f} in the SDK clone at ${SDK}; it must ship with vendor/luna.global.js.`); process.exit(1); }
+  copyFileSync(src, join(OUT, 'vendor', `${f}-luna-builder-sdk`));
+}
 const sdkVersion = JSON.parse(readFileSync(join(SDK, 'package.json'), 'utf8')).version;
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 writeFileSync(join(OUT, 'manifest.json'), JSON.stringify({
   package_name: 'Phases',
-  id: 'com.johnmulholland.strip-favorites',
+  id: 'com.tobaccoroadstudios.phases',
   title: 'Phases',
   version: pkg.version,
   manufacturer: 'Tobacco Road Studios',

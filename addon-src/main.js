@@ -3,7 +3,10 @@
 // A channel strip can serve both rows from one insert. Drives the shared engine (engine.js,
 // built from lib/); maps, measured tables and favourites come from data.js.
 
-const ADD_ON_ID = 'com.johnmulholland.strip-favorites';
+const ADD_ON_ID = 'com.tobaccoroadstudios.phases';
+// Session storage context. Kept at the 0.1.x id so values remembered in existing sessions
+// survive the id change (a context name is just a key; it need not match the manifest id).
+const STORE_ID = 'com.johnmulholland.strip-favorites';
 const { createEngine, StripError, rolesOf } = StripEngine;
 const DATA = window.STRIP_DATA;
 const ROLES = ['eq', 'dyn'];
@@ -54,11 +57,11 @@ function makeStore(sess) {
   const enc = (s) => JSON.parse(JSON.stringify(s, (_k, v) => (v === Infinity ? '__inf__' : v === -Infinity ? '__-inf__' : v)));
   const dec = (s) => JSON.parse(JSON.stringify(s), (_k, v) => (v === '__inf__' ? Infinity : v === '__-inf__' ? -Infinity : v));
   const local = {
-    load: async (k) => { try { const v = localStorage.getItem(`${ADD_ON_ID}:${sess.uid}:${k}`); return v ? dec(JSON.parse(v)) : undefined; } catch { return undefined; } },
-    save: async (k, s) => { try { localStorage.setItem(`${ADD_ON_ID}:${sess.uid}:${k}`, JSON.stringify(enc(s))); } catch { /* none */ } },
+    load: async (k) => { try { const v = localStorage.getItem(`${STORE_ID}:${sess.uid}:${k}`); return v ? dec(JSON.parse(v)) : undefined; } catch { return undefined; } },
+    save: async (k, s) => { try { localStorage.setItem(`${STORE_ID}:${sess.uid}:${k}`, JSON.stringify(enc(s))); } catch { /* none */ } },
   };
   let ctx, usable = true;
-  const ready = async () => { if (!ctx) { ctx = sess.storage.context(ADD_ON_ID); await ctx.load(); } return ctx; };
+  const ready = async () => { if (!ctx) { ctx = sess.storage.context(STORE_ID); await ctx.load(); } return ctx; };
   return {
     async load(k) {
       if (!usable) return local.load(k);

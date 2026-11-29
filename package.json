@@ -1,7 +1,8 @@
 {
-  "name": "luna-strip-favorites",
-  "version": "0.1.1",
+  "name": "phases",
+  "version": "0.1.2",
   "private": true,
+  "license": "GPL-3.0-or-later",
   "type": "module",
   "description": "Cycle channel strips in LUNA and carry the settings across, after Rea-Sixty's Favourites",
   "scripts": {
