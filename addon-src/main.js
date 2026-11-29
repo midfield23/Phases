@@ -199,6 +199,9 @@ async function render() {
 
 const insertNo = (slot) => (track ? track.effectSlots.indexOf(slot) + 1 : 0);
 
+// Per track and row: the last non-favourite plugin seen on it (kept in the list after a switch)
+const extras = new Map();
+
 function drawFavs(role, v) {
   const root = q(role, '.favs');
   root.innerHTML = '';
@@ -241,7 +244,7 @@ function drawFavs(role, v) {
     let sub;
     if (isA || isB) sub = live ? 'Listening' : (isA && cmp.aMode === 'section' ? `${ROW[role].noun} off while you compare` : 'Off while you compare');
     else if (on) sub = [slot.in.value === false ? 'Bypassed' : `Insert ${insertNo(slot)}`, row.shared ? 'serves both rows' : i < 0 ? 'not a favourite' : ''].filter(Boolean).join(' · ');
-    else sub = [plugMaker(id), both ? 'channel strip' : ''].filter(Boolean).join(' · ');
+    else sub = [plugMaker(id), both ? 'channel strip' : '', i < 0 ? 'not a favourite' : ''].filter(Boolean).join(' · ');
     nm.append(el('small', null, sub));
     if (!v?.compare && !on) nm.append(el('small', 'hint', 'Click to switch'));
     nm.title = v?.compare ? 'Finish the comparison first' : on ? 'On this track now' : `Switch the ${ROW[role].noun} to ${plugName(id)}`;
@@ -284,9 +287,13 @@ function drawFavs(role, v) {
     root.append(line);
   };
 
-  // The plugin on the track (or A in a comparison), if it isn't a favourite, goes first
+  // The plugin on the track (or A in a comparison), if it isn't a favourite, goes first.
+  // It stays listed after you switch away, so the list keeps its order and you can switch back.
   const current = cmp ? cmp.a.map.pluginId : activeId;
-  if (current && !list.includes(current)) entry(current, -1);
+  const key = `${track?.uid?.value ?? track?.id}:${role}`;
+  if (current && !list.includes(current)) extras.set(key, current);
+  const extra = extras.get(key);
+  if (extra && !list.includes(extra)) entry(extra, -1);
   list.forEach((id, i) => entry(id, i));
 
   if (list.length < MAX_FAVS) {
