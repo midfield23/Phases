@@ -75,7 +75,7 @@ const sdkVersion = JSON.parse(readFileSync(join(SDK, 'package.json'), 'utf8')).v
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 writeFileSync(join(OUT, 'manifest.json'), JSON.stringify({
   package_name: 'Phases',
-  id: 'com.tobaccoroadstudios.phases',
+  id: 'com.johnmulholland.strip-favorites',
   title: 'Phases',
   version: pkg.version,
   manufacturer: 'Tobacco Road Studios',

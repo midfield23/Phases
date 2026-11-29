@@ -3,10 +3,10 @@
 // A channel strip can serve both rows from one insert. Drives the shared engine (engine.js,
 // built from lib/); maps, measured tables and favourites come from data.js.
 
-const ADD_ON_ID = 'com.tobaccoroadstudios.phases';
-// Session storage context. Kept at the 0.1.x id so values remembered in existing sessions
-// survive the id change (a context name is just a key; it need not match the manifest id).
-const STORE_ID = 'com.johnmulholland.strip-favorites';
+// Kept from 0.1.0: UA Universe keys the listing (gh_<id>) and LUNA keys installs by this id.
+// 0.1.2 briefly used com.tobaccoroadstudios.phases; 0.1.3 returned to this one.
+const ADD_ON_ID = 'com.johnmulholland.strip-favorites';
+const STORE_ID = ADD_ON_ID;   // session storage context
 const { createEngine, StripError, rolesOf } = StripEngine;
 const DATA = window.STRIP_DATA;
 const ROLES = ['eq', 'dyn'];

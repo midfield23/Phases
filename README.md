@@ -8,9 +8,9 @@ Phases is a LUNA add-on that brings Rea-Sixty's Favourites workflow from REAPER 
 
 ## Install
 
-**[Download the latest release](https://github.com/midfield23/Phases/releases/latest)**, then double-click `Phases-v0.1.2.lunaaddon`. LUNA installs it.
+**[Download the latest release](https://github.com/midfield23/Phases/releases/latest)**, then double-click `Phases-v0.1.3.lunaaddon`. LUNA installs it. You can also install it from [UA Universe](https://universe.uaudio.com/discover/gh_com.johnmulholland.strip-favorites).
 
-**Upgrading from 0.1.1?** Version 0.1.2 has a new add-on ID, so LUNA treats it as a new add-on. Remove the old Phases from **Add Ons**, then install this one. Values Phases remembered in your sessions carry over. Re-add your favourites with **+**.
+**Installed 0.1.2?** That one version had a different add-on ID, so LUNA lists it as a separate add-on. Remove it from **Add Ons** after installing 0.1.3. Upgrades from 0.1.0 or 0.1.1 are normal.
 
 In LUNA, open **Add Ons → Phases**. It opens in the side panel next to the Mixer and Timeline, or in its own window.
 
