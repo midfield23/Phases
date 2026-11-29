@@ -8,7 +8,7 @@ You've got the vocal close on an SSL strip and wonder whether the API would sit 
 
 Not sure? **A/B them**: Phases loads the second plugin beside the first with your settings copied, and Flip switches between them instantly. Keep the one you like.
 
-![Phases swapping an SSL 4K E for an API Vision on a vocal, settings carried across](docs/phases-demo.gif)
+![Phases on a lead vocal: switching between SSL 4K E, Bettermaker and Hitsville EQs with settings carried across, then A/B-ing the Hitsville against the SSL](docs/phases-demo.gif)
 
 **72 plugins mapped** across UAD, SSL Native, Brainworx, FabFilter, Soundtoys, Klanghelm, Tokyo Dawn Labs and more ([full list](#supported-plugins)). Free and open source.
 
