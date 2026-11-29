@@ -79,7 +79,7 @@ writeFileSync(join(OUT, 'manifest.json'), JSON.stringify({
   title: 'Phases',
   version: pkg.version,
   manufacturer: 'Tobacco Road Studios',
-  description: 'Switch a track\'s EQ and compressor between your favourites, carrying settings across, and A/B two side by side.',
+  description: 'Try a different EQ or compressor on a track without dialling it in again. Phases swaps the plugin, carries your settings across, and A/Bs the two.',
   categories: ['Mixing & Mastering', 'Workflow'],
   sdk_version: sdkVersion,
   min_luna_version: '3.1.2',

@@ -2,13 +2,19 @@
 
 # Phases
 
-**EQ and compressor favourites for LUNA.** Switch a track's EQ or compressor to another plugin, and your settings come with it.
+**Try a different EQ or compressor on a track without dialling it in again.**
 
-Phases is a LUNA add-on that brings Rea-Sixty's Favourites workflow from REAPER to LUNA. Pick a short list of EQs and compressors you like, then flip a track between them to hear which one suits it. Gain, frequency, threshold, ratio, attack, release and so on are carried across, so you don't have to dial each plugin in again.
+You've got the vocal close on an SSL strip and wonder whether the API would sit better. Normally you'd insert it, copy the settings across by eye, compare, then tidy up. Phases does it in one click: it swaps the plugin and carries your settings across (gain, frequencies, filters, threshold, ratio, attack, release), matched as closely as each plugin allows. So you hear the difference between the plugins, not the difference between two settings.
+
+Not sure? **A/B them**: Phases loads the second plugin beside the first with your settings copied, and Flip switches between them instantly. Keep the one you like.
+
+![Phases swapping an SSL 4K E for an API Vision on a vocal, settings carried across](docs/phases-demo.gif)
+
+**72 plugins mapped** across UAD, SSL Native, Brainworx, FabFilter, Soundtoys, Klanghelm, Tokyo Dawn Labs and more ([full list](#supported-plugins)). Free and open source.
 
 ## Install
 
-**[Download the latest release](https://github.com/midfield23/Phases/releases/latest)**, then double-click `Phases-v0.1.3.lunaaddon`. LUNA installs it. You can also install it from [UA Universe](https://universe.uaudio.com/discover/gh_com.johnmulholland.strip-favorites).
+**[Download the latest release](https://github.com/midfield23/Phases/releases/latest)**, then double-click `Phases-v0.1.4.lunaaddon`. LUNA installs it. You can also install it from [UA Universe](https://universe.uaudio.com/discover/gh_com.johnmulholland.strip-favorites).
 
 **Installed 0.1.2?** That one version had a different add-on ID, so LUNA lists it as a separate add-on. Remove it from **Add Ons** after installing 0.1.3. Upgrades from 0.1.0 or 0.1.1 are normal.
 
@@ -104,4 +110,4 @@ Phases is free software under the [GNU General Public License v3.0](LICENSE). Se
 
 ## Credits
 
-Inspired by Frank Acklin's Rea-Sixty and its Favourites feature. Phases is a separate implementation and contains no Rea-Sixty code. Built with [UA's LUNA Builder SDK](https://github.com/uaudio-labs/luna-builder-sdk). Made by John Mulholland at [Tobacco Road Studios](https://tobaccoroadstudios.com).
+Phases brings the Favourites workflow of Frank Acklin's Rea-Sixty in REAPER to LUNA. It's a separate implementation and contains no Rea-Sixty code. Its control numbers match Rea-Sixty's, so Rea-Sixty maps can be imported. Built with [UA's LUNA Builder SDK](https://github.com/uaudio-labs/luna-builder-sdk). Made by John Mulholland at [Tobacco Road Studios](https://tobaccoroadstudios.com).
