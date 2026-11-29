@@ -32,7 +32,7 @@ Phases follows the selected track. It has two rows:
 Each row has its own insert, its own favourites and its own A/B.
 
 - **Switch:** click a favourite, or step through the row with ‹ ›. The arrow keys step the selected row. Use ↑/↓ or click a row's title to select it.
-- **Compare:** ⇄ loads a plugin next to the current one with your settings copied, and you hear it as B. **Flip** switches between A and B instantly. **Keep A** or **Keep B** ends the comparison. **✕ Cancel** (or Esc) goes back to the original, the same as Keep A.
+- **Compare:** **A/B** loads a plugin next to the current one with your settings copied, and you hear it as B. **Flip** switches between A and B instantly. **Keep A** or **Keep B** ends the comparison. **✕ Cancel** (or Esc) goes back to the original, the same as Keep A.
 - **Copy or Own:** choose whether a switch copies your settings to the new plugin, or brings each plugin back the way you last left it.
 - **Channel strips:** a strip such as an SSL or API strip can serve both rows from one insert. If the other row already has a plugin of its own, Phases switches off that section of the strip, so nothing doubles up. Swap a strip out for an EQ-only plugin and its compressor settings are kept for the Compressor row.
 - **Nothing gets lost:** if the new plugin lacks a control, say a high-pass filter, Phases remembers the value for that track and puts it back when you switch to a plugin that has one. Remembered values are saved with the session.

@@ -56,6 +56,12 @@
     .fs.on.bypassed .nm small { color: var(--faint); }
     .fs .tool { flex: none; width: 30px; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--dim); border-left: 1px solid var(--line2); opacity: 0; }
     .fs:hover .tool, .fs:focus-within .tool { opacity: 1; }
+    .fs .abBtn { flex: none; height: 26px; padding: 0 8px; margin-right: 6px; border: 1px solid var(--blue); border-radius: 4px; background: #1b3352; font-size: 12px; letter-spacing: .06em; color: var(--text); }
+    .fs .abBtn:hover { background: var(--blue-bg); }
+    .fs .nm:not(:disabled):hover { background: #2c2d31; }
+    .fs .nm .hint { display: none; color: var(--orange); }
+    .fs .nm:not(:disabled):hover small:not(.hint) { display: none; }
+    .fs .nm:not(:disabled):hover .hint { display: block; }
     .fs .ab { flex: none; width: 20px; height: 20px; margin-left: 8px; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 11px; background: var(--line); color: var(--label); }
     .fs.on { background: var(--raised); border-color: var(--orange-edge); box-shadow: inset 3px 0 0 var(--orange); }
     .fs.on .nm b { color: var(--text); }

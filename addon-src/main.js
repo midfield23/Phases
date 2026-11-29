@@ -18,7 +18,6 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const ICON = {
   power: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg>',
   x: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>',
-  swap: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h12l-4-4"/><path d="M17 17H5l4 4"/></svg>',
 };
 
 let luna, session, engine, track;
@@ -244,6 +243,7 @@ function drawFavs(role, v) {
     else if (on) sub = [slot.in.value === false ? 'Bypassed' : `Insert ${insertNo(slot)}`, row.shared ? 'serves both rows' : i < 0 ? 'not a favourite' : ''].filter(Boolean).join(' · ');
     else sub = [plugMaker(id), both ? 'channel strip' : ''].filter(Boolean).join(' · ');
     nm.append(el('small', null, sub));
+    if (!v?.compare && !on) nm.append(el('small', 'hint', 'Click to switch'));
     nm.title = v?.compare ? 'Finish the comparison first' : on ? 'On this track now' : `Switch the ${ROW[role].noun} to ${plugName(id)}`;
     nm.disabled = !!v?.compare || on;
     nm.onclick = () => switchTo(role, id);
@@ -266,8 +266,7 @@ function drawFavs(role, v) {
       box.append(add);
     }
     if (!v?.compare && row && !on) {
-      const c = el('button', 'tool');
-      c.innerHTML = ICON.swap;
+      const c = el('button', 'abBtn cond', 'A/B');
       c.setAttribute('aria-label', `Compare with ${plugName(id)}`);
       c.title = `Compare with ${plugName(id)}`;
       c.onclick = () => compareWith(role, id);
