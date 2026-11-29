@@ -160,9 +160,11 @@ const step = (role, n) => { focusRow = role; return act(async () => {
   if (!id) throw new StripError(`No ${ROW[role].noun} favourites yet: click + to add one.`);
   return describe(await engine.swap(session, track, id, { ...options(role), insert: true }));
 }); };
-const compareWith = (role, id) => { focusRow = role; return act(async () => `${describe(await engine.compare(session, track, id, options(role)))}\nNow hearing B. Flip to compare, then keep one.`); };
+const compareWith = (role, id) => { focusRow = role; return act(async () => `${describe(await engine.compare(session, track, id, options(role)))}\nNow hearing B. Flip to compare. Keep one, or Cancel to go back.`); };
 const flip = () => act(async () => { const r = await engine.flip(session, track); return `Now hearing ${r.active.toUpperCase()}: ${r.name}.`; });
 const keep = (which) => act(async () => { const r = await engine.keep(session, track, which); return [`Kept ${r.kept}.`, ...r.warnings].join('\n'); });
+// Cancel = keep A: drop the candidate and put the original back as it was.
+const cancel = () => act(async () => { const r = await engine.keep(session, track, 'a'); return [`Cancelled. Back to ${r.kept}.`, ...r.warnings].join('\n'); });
 const power = (slotId) => act(async () => { await engine.power(session, track, slotId); return ''; });
 function assign(role, index, id) {
   favLists.set(role, index, id);
@@ -472,6 +474,7 @@ for (const role of ROLES) {
   q(role, '.flip').onclick = flip;
   q(role, '.keepA').onclick = () => keep('a');
   q(role, '.keepB').onclick = () => keep('b');
+  q(role, '.cancel').onclick = cancel;
   q(role, '.bar').addEventListener('click', (e) => { if (e.target.closest('button')) return; focusRow = role; render(); });
 }
 $('pickClose').onclick = () => { picker = null; render(); };
@@ -491,7 +494,8 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && picker) { picker = null; render(); }
     return;
   }
-  if (e.key === 'Escape' && picker) { e.preventDefault(); picker = null; render(); }
+  if (e.key === 'Escape' && picker) { e.preventDefault(); picker = null; render(); return; }
+  if (e.key === 'Escape' && view?.compare) { e.preventDefault(); cancel(); return; }
   // ←/→ step the focused row (or flip while comparing); ↑/↓ choose the row
   if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); focusRow = e.key === 'ArrowUp' ? 'eq' : 'dyn'; render(); }
   if (e.key === 'ArrowLeft') { e.preventDefault(); if (view?.compare) flip(); else step(focusRow, -1); }

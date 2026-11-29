@@ -104,6 +104,9 @@
     .cmp.show { display: flex; }
     .cmp .note { font-size: 11px; color: var(--blue-ink); }
     .cmp .note:empty { display: none; }
+    .cmp .cmphead { display: flex; justify-content: space-between; align-items: center; font-size: 11px; letter-spacing: .06em; color: var(--dim); }
+    .cmp .cancel { height: 24px; padding: 0 9px; border: 1px solid var(--line2); border-radius: 4px; background: var(--raised); font-size: 12px; letter-spacing: 0; color: var(--text); }
+    .cmp .cancel:hover { border-color: var(--dim); }
     .cmp .pair { display: flex; gap: 6px; }
     .cmp .side { flex: 1; text-align: center; border: 1px solid var(--line2); border-radius: 4px; padding: 7px 6px; background: var(--well); }
     .cmp .side div:first-child { font-size: 11px; color: var(--dim); }
@@ -147,6 +150,7 @@
     </div>
     <div class="ins"></div>
     <div class="cmp">
+      <div class="cmphead"><span>A/B COMPARE</span><button class="cancel" title="Back to the original plugin, with your settings (Esc)">✕ Cancel</button></div>
       <div class="pair">
         <div class="side sideA"><div>A · original</div><div class="cond"></div></div>
         <div class="side sideB"><div>B · candidate</div><div class="cond"></div></div>
@@ -166,6 +170,7 @@
     </div>
     <div class="ins"></div>
     <div class="cmp">
+      <div class="cmphead"><span>A/B COMPARE</span><button class="cancel" title="Back to the original plugin, with your settings (Esc)">✕ Cancel</button></div>
       <div class="pair">
         <div class="side sideA"><div>A · original</div><div class="cond"></div></div>
         <div class="side sideB"><div>B · candidate</div><div class="cond"></div></div>
