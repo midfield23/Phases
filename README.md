@@ -14,7 +14,7 @@ Not sure? **A/B them**: Phases loads the second plugin beside the first with you
 
 ## Install
 
-**[Download the latest release](https://github.com/midfield23/Phases/releases/latest)**, then double-click `Phases-v0.1.5.lunaaddon`. LUNA installs it. You can also install it from [UA Universe](https://universe.uaudio.com/discover/gh_com.johnmulholland.strip-favorites).
+**[Download the latest release](https://github.com/midfield23/Phases/releases/latest)**, then double-click `Phases-v0.1.6.lunaaddon`. LUNA installs it. You can also install it from [UA Universe](https://universe.uaudio.com/discover/gh_com.johnmulholland.strip-favorites).
 
 **Installed 0.1.2?** That one version had a different add-on ID, so LUNA lists it as a separate add-on. Remove it from **Add Ons** after installing 0.1.3. Upgrades from 0.1.0 or 0.1.1 are normal.
 
