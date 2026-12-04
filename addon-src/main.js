@@ -443,6 +443,34 @@ async function followTrack() {
   await render();
 }
 
+// LUNA reports a session change through both sessions.focused and sessions.items, and a
+// session opened from a template may not answer for a while as it loads. So rebinds run one at
+// a time, and a failed one is retried while a session is open, instead of leaving the panel on
+// the previous session.
+let binding = Promise.resolve();
+let bindFailures = 0;
+const BIND_RETRIES = 6;
+function rebind() {
+  binding = binding.then(bindSession).then(
+    () => {
+      bindFailures = 0;
+    },
+    (e) => {
+      if (luna.sessions.current() && bindFailures < BIND_RETRIES) {
+        bindFailures += 1;
+        $('status').textContent = 'opening session…';
+        console.warn('rebind failed, retrying', e);
+        setTimeout(rebind, 500 * bindFailures);
+      } else {
+        bindFailures = 0;
+        console.error('session', e);
+        say(`Could not read the session: ${e?.message ?? e}`, true);
+      }
+    },
+  );
+  return binding;
+}
+
 async function bindSession() {
   releaseAll(sessionReleases);
   releaseAll(trackReleases);
@@ -471,9 +499,9 @@ async function connect() {
   Luna.bindShortcuts(luna);
   loadCatalog().then(() => render());
   await luna.sessions.ready();
-  luna.sessions.focused.onChange(bindSession);
-  luna.sessions.items.onChange(bindSession);
-  await bindSession();
+  luna.sessions.focused.onChange(rebind);
+  luna.sessions.items.onChange(rebind);
+  await rebind();
 }
 
 for (const role of ROLES) {
