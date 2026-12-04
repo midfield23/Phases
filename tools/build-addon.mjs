@@ -54,7 +54,7 @@ writeFileSync(join(OUT, 'data.js'),
   `// Built by tools/build-addon.mjs from maps/, tables/ and favorites.json.\nwindow.STRIP_DATA = ${JSON.stringify({ maps, tables, favorites })};\nwindow.STRIP_BUILD = ${JSON.stringify(new Date().toLocaleString())};\n`);
 
 // 3. The panel
-for (const f of ['index.html', 'main.js', 'icon.png']) copyFileSync(join(ROOT, 'addon-src', f), join(OUT, f));
+for (const f of ['index.html', 'main.js', 'icon.png', 'luna-list-tokens.css']) copyFileSync(join(ROOT, 'addon-src', f), join(OUT, f));
 
 // 4. The SDK bundle and the manifest
 const bundle = join(SDK, 'dist', 'luna.global.js');

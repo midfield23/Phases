@@ -2,140 +2,192 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Phases</title>
+  <link rel="stylesheet" href="luna-list-tokens.css">
   <style>
+    /* LUNA look from the ui-kit list-window tokens (luna-list-tokens.css, copied from the kit; do not edit it).
+       Row bars use the pattern's column-header band; previous/next are its title-band button cluster;
+       the picker is its page menu with top-tools tabs and search; Flip A/B is its one light primary control.
+       Favourite slots, inserts and A/B have no pattern: they reuse its fields, strokes and colors.
+       The current plugin is the selected-row color; the A/B side you hear is the action blue.
+       The kit's amber is left to the playhead, so Phases' orange is gone. */
     :root { color-scheme: dark;
-      --bg: #1c1d1f; --bar: #26272a; --well: #121315; --raised: #232427; --line: #2e2f33; --line2: #333438;
-      --text: #e6e6e8; --dim: #9a9ba0; --faint: #8d8e93; --label: #b9babe;
-      --orange: #f0a23b; --orange-ink: #1b1b1d; --orange-edge: #6b4a1c;
-      --blue: #4ea3ff; --blue-bg: #13243a; --blue-ink: #a9c7e8; --bad: #ff7a70;
-      --cond: "Helvetica Neue", -apple-system, sans-serif; }
+      --L: var(--luna-list-color-border); --stroke: var(--luna-list-size-stroke); --r: var(--luna-list-size-radius);
+      --field: var(--luna-list-tools-field); --well: var(--luna-list-color-search-field); --hdr: var(--luna-list-color-column-header);
+      --sel: var(--luna-list-color-selected-row); --act: var(--luna-list-footer-action); --act-edge: var(--luna-list-footer-action-border);
+      --text: var(--luna-list-color-text-row); --dim: var(--luna-list-color-text-detail); --faint: #8A949B;
+      --label: var(--luna-list-color-text-header); --tt: var(--luna-list-tools-text); --tt-hover: var(--luna-list-tools-text-hover);
+      --bad: #ff7a70; }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 13px -apple-system, "Helvetica Neue", sans-serif; user-select: none; }
-    button, select, input { font: inherit; color: inherit; }
-    button { cursor: pointer; background: transparent; border: 0; padding: 0; }
-    button:disabled { cursor: default; opacity: .45; }
-    .cond { font-family: var(--cond); font-stretch: condensed; font-weight: 700; }
+    body { margin: 0; background: var(--luna-list-color-list-body); color: var(--text); user-select: none;
+      font: var(--luna-list-font-weight) var(--luna-list-font-size)/1.35 var(--luna-list-font-family); }
+    :where(button) { -webkit-appearance: none; appearance: none; margin: 0; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    select, input { font: inherit; color: inherit; }
+    button:disabled { cursor: default; opacity: .4; }
+    :focus { outline: none; }
+    :focus-visible { outline: var(--stroke) solid var(--act-edge); outline-offset: 1px; }
+    .cond { font-family: inherit; }
     svg { display: block; }
 
-    .head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
-    .head .swatch { width: 4px; height: 26px; border-radius: 2px; background: var(--faint); }
-    .head .name { font-size: 17px; }
-    .head .sub { font-size: 11px; color: var(--dim); }
-    .head #status { margin-left: auto; font-size: 11px; color: var(--dim); }
+    /* ---- track head ---- */
+    .head { display: flex; align-items: center; gap: var(--luna-list-chip-gap); height: 34px; padding: 0 var(--luna-list-tools-inset); border-bottom: var(--stroke) solid var(--L); }
+    /* The pattern's color chip: 14 px fill, 1 px outside stroke, the track's own color. */
+    .head .swatch { flex: none; width: var(--luna-list-chip-fill); height: var(--luna-list-chip-fill); margin: var(--stroke); background: var(--sel);
+      box-shadow: 0 0 0 var(--stroke) var(--L); border-radius: var(--luna-list-chip-radius); }
+    .head > div:nth-child(2) { min-width: 0; }
+    .head .name { color: var(--luna-list-color-text-title); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .head #status { margin-left: auto; color: var(--dim); white-space: nowrap; }
 
-    .bar { display: flex; align-items: center; justify-content: space-between; background: var(--bar); padding: 6px 14px; }
-    .bar .t { font-size: 12px; letter-spacing: .08em; color: var(--label); }
-    .bar .r { font-size: 11px; color: var(--dim); }
-    .bar .r.blue { color: var(--blue-ink); }
-    .bar .r { margin-left: auto; margin-right: 10px; white-space: nowrap; }
-    .rowsec { border-bottom: 1px solid var(--line); }
+    /* ---- row bars: the column-header band ---- */
+    .bar { display: flex; align-items: center; justify-content: space-between; height: var(--luna-list-size-header-height); padding: 0 4px 0 var(--luna-list-tools-inset);
+      background: var(--hdr); border-bottom: var(--stroke) solid var(--L); }
+    .bar .t { color: var(--label); letter-spacing: .04em; }
+    .bar .r { margin-left: auto; margin-right: 8px; white-space: nowrap; color: var(--dim); }
+    .bar .r.blue { color: var(--text); }
+    .rowsec { border-bottom: var(--stroke) solid var(--L); }
     .rowsec .bar { cursor: default; }
-    .rowsec.focus .bar .t { color: var(--orange); }
-    .rowsec .bar .t::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 3px; margin-right: 6px; vertical-align: 1px; background: transparent; }
-    .rowsec.focus .bar .t::before { background: var(--orange); }
+    /* The row the arrow keys step: marked like a selected row. */
+    .rowsec.focus .bar { background: var(--sel); }
+    .rowsec.focus .bar .t { color: var(--tt-hover); }
+    /* Previous / next: the pattern's title-band cluster, one stroke drawn by the cluster. */
+    .bar .navs { display: grid; grid-template-columns: 24px 24px; gap: var(--stroke); padding: var(--stroke); background: var(--luna-list-title-button-border);
+      border-radius: var(--luna-list-title-button-radius); }
+    .bar .navs button { height: calc(var(--luna-list-title-button-height) - 2 * var(--stroke)); display: flex; align-items: center; justify-content: center;
+      background: var(--luna-list-title-button-fill); color: var(--luna-list-title-button-text); }
+    .bar .navs button:first-child { border-radius: calc(var(--luna-list-title-button-radius) - var(--stroke)) 0 0 calc(var(--luna-list-title-button-radius) - var(--stroke)); }
+    .bar .navs button:last-child { border-radius: 0 calc(var(--luna-list-title-button-radius) - var(--stroke)) calc(var(--luna-list-title-button-radius) - var(--stroke)) 0; }
+    .bar .navs button:hover:not(:disabled) { background: var(--luna-list-title-button-fill-hover); color: var(--luna-list-title-button-text-hover); }
+    .bar .navs button:focus-visible { position: relative; z-index: 1; }
+    .bar .navs svg { width: var(--luna-list-title-button-glyph); height: var(--luna-list-title-button-glyph); }
 
-    .favs { display: flex; flex-direction: column; gap: 4px; padding: 6px 10px 10px; }
+    /* ---- favourite slots ---- */
+    .favs { display: flex; flex-direction: column; gap: 4px; padding: 6px var(--luna-list-tools-inset) var(--luna-list-tools-inset); }
     .line { display: flex; align-items: center; gap: 6px; }
-    .line .n { width: 14px; text-align: right; font-size: 11px; color: var(--faint); flex: none; }
-    .fs { flex: 1; min-width: 0; height: 40px; display: flex; flex-direction: row; align-items: center; background: var(--raised); border: 1px solid var(--line2); border-radius: 4px; overflow: hidden; }
-    .fs:hover { border-color: #5a5b60; }
-    .fs .nm { flex: 1; min-width: 0; height: 100%; padding: 0 10px; text-align: left; display: flex; flex-direction: column; justify-content: center; }
-    .fs .nm b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .fs .nm small { font-size: 11px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .fs .note { flex: none; font-size: 10px; letter-spacing: .05em; color: var(--faint); border: 1px solid var(--line2); border-radius: 3px; padding: 1px 4px; margin-right: 6px; }
-    .fs .pw { flex: none; width: 30px; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--orange); }
+    .line .n { width: 14px; text-align: right; color: var(--luna-list-color-text-index); flex: none; }
+    .fs { flex: 1; min-width: 0; height: 40px; display: flex; flex-direction: row; align-items: center; background: var(--field);
+      border: var(--stroke) solid var(--L); border-radius: var(--r); overflow: hidden; }
+    .fs .nm { flex: 1; min-width: 0; height: 100%; padding: 0 10px; text-align: left; display: flex; flex-direction: column; justify-content: center; gap: 1px; }
+    .fs .nm b { font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fs .nm small { font-size: 11px; font-weight: 400; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fs .note { flex: none; font-size: 9px; letter-spacing: .06em; color: var(--label); background: var(--well); border: var(--stroke) solid var(--L); border-radius: 2px; padding: 0 4px; line-height: 14px; margin-right: 6px; }
+    .fs .pw { flex: none; width: 30px; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--tt-hover); }
     .fs.bypassed .pw { color: var(--faint); }
-    .fs .open { flex: none; height: 26px; padding: 0 8px; margin-right: 6px; border: 1px solid var(--orange-edge); border-radius: 4px; font-size: 12px; color: var(--orange); }
-    .fs.live .open, .fs:not(.on) .open { border-color: var(--line2); color: var(--label); }
-    .fs .keepfav { flex: none; height: 26px; padding: 0 8px; margin-right: 6px; border: 1px solid var(--orange-edge); border-radius: 4px; font-size: 12px; color: var(--orange); font-weight: 600; }
-    .fs.on .nm { padding-left: 2px; }
-    .fs.on .nm:disabled, .fs.live .nm:disabled { opacity: 1; }
-    .fs.on.bypassed { border-color: var(--line2); box-shadow: inset 3px 0 0 var(--faint); }
-    .fs.on.bypassed .nm b { color: var(--dim); }
-    .fs.on.bypassed .nm small { color: var(--faint); }
-    .fs .tool { flex: none; width: 30px; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--dim); border-left: 1px solid var(--line2); opacity: 0; }
-    .fs:hover .tool, .fs:focus-within .tool { opacity: 1; }
-    .fs .abBtn { flex: none; height: 26px; padding: 0 8px; margin-right: 6px; border: 1px solid var(--blue); border-radius: 4px; background: #1b3352; font-size: 12px; letter-spacing: .06em; color: var(--text); }
-    .fs .abBtn:hover { background: var(--blue-bg); }
-    .fs .nm:not(:disabled):hover { background: #2c2d31; }
-    .fs .nm .hint { display: none; color: var(--orange); }
+    /* Small buttons in a slot: dark fields; + Add and A/B are actions, in the pattern's action blue. */
+    .fs .open, .fs .keepfav, .fs .abBtn { flex: none; height: 24px; padding: 0 8px; margin-right: 6px; border-radius: var(--luna-list-footer-action-radius); }
+    .fs .open { background: var(--well); box-shadow: inset 0 0 0 var(--stroke) var(--L); color: var(--tt); }
+    .fs .open:hover { color: var(--tt-hover); }
+    .fs .keepfav, .fs .abBtn { background: var(--act); box-shadow: inset 0 0 0 var(--stroke) var(--act-edge); color: var(--luna-list-footer-heading); letter-spacing: .04em; }
+    .fs .keepfav:hover, .fs .abBtn:hover { filter: brightness(1.15); }
+    .fs .nm:not(:disabled):hover { background: #33363A; }
+    .fs .nm .hint { display: none; color: var(--text); }
     .fs .nm:not(:disabled):hover small:not(.hint) { display: none; }
     .fs .nm:not(:disabled):hover .hint { display: block; }
-    .fs .ab { flex: none; width: 20px; height: 20px; margin-left: 8px; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 11px; background: var(--line); color: var(--label); }
-    .fs.on { background: var(--raised); border-color: var(--orange-edge); box-shadow: inset 3px 0 0 var(--orange); }
-    .fs.on .nm b { color: var(--text); }
-    .fs.on .nm small { color: var(--orange); }
-    .fs.on .nm b { font-weight: 700; }
-    .fs.on .note { color: var(--orange); border-color: var(--orange-edge); }
-    .fs.on .tool { color: var(--dim); border-left-color: var(--line2); }
-    .fs.live { background: var(--blue-bg); border-color: var(--blue); }
-    .fs.live .ab { background: var(--blue); color: #0e1a29; }
-    .fs.live .nm small { color: var(--blue-ink); }
-    .add { flex: 1; height: 32px; border-radius: 4px; background: var(--well); border: 1px dashed #34353a; color: var(--faint); font-size: 18px; line-height: 1; }
-    .add:hover { color: var(--orange); border-color: #4a4b50; }
-    .add.on { border: 1px solid var(--orange); color: var(--orange); }
-    .bar .navs { display: flex; gap: 4px; }
-    .bar .navs button { width: 26px; height: 22px; border: 1px solid var(--line2); border-radius: 4px; background: var(--raised); display: flex; align-items: center; justify-content: center; color: var(--label); }
+    .fs .tool { flex: none; width: 30px; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--tt);
+      border-left: var(--stroke) solid var(--L); opacity: 0; }
+    .fs .tool:hover { color: var(--tt-hover); }
+    .fs:hover .tool, .fs:focus-within .tool { opacity: 1; }
+    .fs .ab { flex: none; width: 20px; height: 20px; margin-left: 8px; border-radius: 2px; display: flex; align-items: center; justify-content: center;
+      background: var(--well); box-shadow: inset 0 0 0 var(--stroke) var(--L); color: var(--label); }
+    /* On this track now: the selected row's color. */
+    .fs.on { background: var(--sel); }
+    .fs.on .nm { padding-left: 2px; }
+    .fs.on .nm:disabled, .fs.live .nm:disabled { opacity: 1; }
+    .fs.on .nm small { color: var(--label); }
+    .fs.on .note { color: var(--text); }
+    .fs.on.bypassed { background: var(--field); box-shadow: inset 3px 0 0 var(--sel); }
+    .fs.on.bypassed .nm b { color: var(--dim); }
+    .fs.on.bypassed .nm small { color: var(--faint); }
+    /* The A/B side you are hearing: the action blue. */
+    .fs.live { background: var(--act); border-color: var(--act-edge); }
+    .fs.live .ab { background: var(--luna-list-tools-primary-fill); box-shadow: none; color: var(--luna-list-tools-primary-text); }
+    .fs.live .nm small { color: var(--luna-list-footer-heading); }
+    .add { flex: 1; height: 28px; border-radius: var(--r); background: var(--luna-list-color-list-body); border: var(--stroke) dashed #3A3D41; color: var(--tt); font-size: 16px; line-height: 1; }
+    .add:hover { color: var(--tt-hover); border-color: var(--act-edge); }
+    .add.on { border: var(--stroke) solid var(--act-edge); color: var(--tt-hover); }
 
-    .ins { display: flex; align-items: center; gap: 6px; height: 34px; margin: 8px 10px 0; padding: 0 4px 0 2px; background: var(--well); border: 1px solid var(--orange-edge); border-radius: 4px; }
-    .ins.shared { border-style: solid; border-color: var(--orange-edge); box-shadow: inset 3px 0 0 var(--orange-edge); }
-    .ins.none { margin: 6px 10px 0 30px; height: auto; padding: 6px 10px !important; border: 1px dashed #34353a; color: var(--dim); padding: 0 10px; font-size: 12px; }
-    .ins .pw { flex: none; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; color: var(--orange); }
-    .ins.off .pw { color: #6c6d72; }
+    /* ---- the plugin in the slot ---- */
+    .ins { display: flex; align-items: center; gap: 6px; height: 34px; margin: 6px var(--luna-list-tools-inset) 0; padding: 0 4px 0 2px; background: var(--well);
+      border: var(--stroke) solid var(--L); border-radius: var(--r); }
+    .ins.shared { box-shadow: inset 3px 0 0 var(--sel); }
+    .ins.none { margin: 6px var(--luna-list-tools-inset) 0 30px; height: auto; padding: 6px 10px !important; border: var(--stroke) dashed #3A3D41; color: var(--dim); font-weight: 400; }
+    .ins .pw { flex: none; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; color: var(--tt-hover); }
+    .ins.off .pw { color: var(--faint); }
     .ins .nm { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-    .ins .nm b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ins .nm b { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ins.off .nm b { color: var(--dim); }
-    .ins .nm small { font-size: 11px; color: var(--faint); }
-    .ins .open { flex: none; height: 26px; padding: 0 8px; border: 1px solid var(--line2); border-radius: 4px; font-size: 12px; color: var(--label); }
+    .ins .nm small { font-size: 11px; font-weight: 400; color: var(--dim); }
+    .ins .open { flex: none; height: 24px; padding: 0 8px; background: var(--field); box-shadow: inset 0 0 0 var(--stroke) var(--L); border-radius: 2px; color: var(--tt); }
+    .ins .open:hover { color: var(--tt-hover); }
 
-    #picker { display: none; margin: 0 10px 10px; border: 1px solid #3a3b40; border-radius: 6px; background: var(--raised); }
+    /* ---- favourite picker: the pattern's menu surface, top-tools tabs and search ---- */
+    #picker { display: none; margin: 0 var(--luna-list-tools-inset) var(--luna-list-tools-inset); border: var(--stroke) solid var(--L); border-radius: var(--r); background: var(--hdr);
+      box-shadow: 0 6px 18px rgba(0,0,0,.35); }
     #picker.show { display: block; }
-    #picker .top { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid var(--line2); }
-    #picker .top .t { font-size: 12px; letter-spacing: .06em; color: var(--label); }
-    #picker .top button { color: #a9aaaf; font-size: 12px; }
-    #picker .tabs { display: flex; gap: 4px; padding: 8px 10px 4px; }
-    #picker .tabs button { border: 1px solid var(--line2); border-radius: 4px; padding: 4px 8px; font-size: 12px; color: var(--label); }
-    #picker .tabs button.on { border-color: var(--orange); background: #3a2c16; color: #ffcf87; }
-    #picker .search { margin: 4px 10px 6px; display: flex; align-items: center; gap: 6px; background: #151618; border: 1px solid var(--line2); border-radius: 4px; padding: 5px 8px; color: var(--dim); }
-    #picker .search input { flex: 1; border: 0; outline: 0; background: transparent; color: var(--text); user-select: text; }
-    #list { display: flex; flex-direction: column; padding: 0 4px 6px; max-height: 220px; overflow: auto; }
-    #list button { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 4px; text-align: left; }
-    #list button:hover { background: #2c2d31; }
-    #list small { font-size: 11px; color: var(--faint); white-space: nowrap; }
-    #list .empty { padding: 8px; color: var(--dim); font-size: 12px; }
+    #picker .top { display: flex; align-items: center; justify-content: space-between; height: var(--luna-list-size-header-height); padding: 0 4px 0 10px; border-bottom: var(--stroke) solid var(--L); }
+    #picker .top .t { color: var(--label); letter-spacing: .04em; }
+    #picker .top button { height: 20px; padding: 0 8px; border-radius: 2px; color: var(--tt); }
+    #picker .top button:hover { color: var(--tt-hover); background: var(--field); }
+    #picker .tabs { display: flex; margin: 6px 6px 4px; height: var(--luna-list-tools-height); padding: calc(var(--luna-list-tools-toggle-inset) - var(--stroke));
+      background: var(--field); border: var(--stroke) solid var(--L); border-radius: var(--luna-list-tools-radius); }
+    #picker .tabs button { flex: 1 1 0; min-width: 0; border-radius: var(--luna-list-tools-toggle-radius); font-size: var(--luna-list-tools-toggle-font-size); text-transform: uppercase;
+      color: var(--tt); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #picker .tabs button:hover { color: var(--tt-hover); }
+    #picker .tabs button.on { background: var(--luna-list-tools-toggle-selected); color: var(--tt-hover); }
+    #picker .search { margin: 0 6px 6px; height: var(--luna-list-tools-height); position: relative; display: block; background: var(--field);
+      border: var(--stroke) solid var(--L); border-radius: var(--luna-list-tools-radius); }
+    #picker .search:focus-within { border-color: var(--act-edge); }
+    #picker .search svg { display: none; }
+    #picker .search::before { content: ""; position: absolute; left: 7px; top: 5px; width: 16px; height: 16px; background: var(--luna-list-icon-search) center / contain no-repeat; pointer-events: none; }
+    #picker .search input { width: 100%; height: 100%; border: 0; outline: 0; background: transparent; color: var(--text); padding: 0 8px 0 32px; user-select: text; }
+    #picker .search input::placeholder { color: transparent; }
+    #list { display: flex; flex-direction: column; padding: 0 4px 4px; max-height: 220px; overflow: auto; }
+    #list button { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: var(--luna-list-size-row-height); padding: 0 8px; border-radius: 2px; text-align: left; color: var(--text); }
+    #list button span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    #list button:hover, #list button:focus-visible { background: var(--sel); outline: none; }
+    #list small { font-size: 11px; font-weight: 400; color: var(--dim); white-space: nowrap; }
+    #list .empty { padding: 8px; color: var(--dim); font-weight: 400; }
 
-    .lower { padding: 10px 10px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
-    .cmp { display: none; flex-direction: column; gap: 6px; margin: 8px 10px 0; }
+    /* ---- A/B compare ---- */
+    .lower { padding: var(--luna-list-tools-inset) var(--luna-list-tools-inset) 0; border-top: var(--stroke) solid var(--L); display: flex; flex-direction: column; gap: 8px; }
+    .cmp { display: none; flex-direction: column; gap: 6px; margin: 6px var(--luna-list-tools-inset) 0; }
     .cmp.show { display: flex; }
-    .cmp .note { font-size: 11px; color: var(--blue-ink); }
+    .cmp .note { color: var(--text); font-weight: 400; }
     .cmp .note:empty { display: none; }
-    .cmp .cmphead { display: flex; justify-content: space-between; align-items: center; font-size: 11px; letter-spacing: .06em; color: var(--dim); }
-    .cmp .cancel { height: 24px; padding: 0 9px; border: 1px solid var(--line2); border-radius: 4px; background: var(--raised); font-size: 12px; letter-spacing: 0; color: var(--text); }
-    .cmp .cancel:hover { border-color: var(--dim); }
+    .cmp .cmphead { display: flex; justify-content: space-between; align-items: center; letter-spacing: .04em; color: var(--label); }
+    .cmp .cancel { height: 24px; padding: 0 9px; background: var(--field); box-shadow: inset 0 0 0 var(--stroke) var(--L); border-radius: 2px; letter-spacing: 0; color: var(--tt); }
+    .cmp .cancel:hover { color: var(--tt-hover); }
     .cmp .pair { display: flex; gap: 6px; }
-    .cmp .side { flex: 1; text-align: center; border: 1px solid var(--line2); border-radius: 4px; padding: 7px 6px; background: var(--well); }
-    .cmp .side div:first-child { font-size: 11px; color: var(--dim); }
-    .cmp .side div:last-child { font-size: 16px; color: var(--dim); }
-    .cmp .side.live { border-color: var(--blue); background: var(--blue-bg); }
-    .cmp .side.live div:first-child { color: var(--blue-ink); }
-    .cmp .side.live div:last-child { color: var(--text); }
-    .flip { height: 40px; border: 1px solid var(--blue); border-radius: 4px; background: #1b3352; font-size: 14px; letter-spacing: .06em; }
-    .cmp .keeps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-    .cmp .keeps button { height: 34px; border: 1px solid var(--line2); border-radius: 4px; background: var(--raised); padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cmp .side { flex: 1; min-width: 0; text-align: center; border: var(--stroke) solid var(--L); border-radius: var(--r); padding: 6px; background: var(--well); }
+    .cmp .side div:first-child { color: var(--dim); font-weight: 400; }
+    .cmp .side div:last-child { font-size: 13px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cmp .side.live { border-color: var(--act-edge); background: var(--act); }
+    .cmp .side.live div:first-child { color: var(--luna-list-footer-heading); }
+    .cmp .side.live div:last-child { color: var(--luna-list-footer-heading); }
+    /* Flip: the one primary control, light like the pattern's add cluster. */
+    .flip { height: 32px; border-radius: var(--luna-list-tools-radius); background: var(--luna-list-tools-primary-fill); box-shadow: inset 0 0 0 var(--stroke) var(--L);
+      color: var(--luna-list-tools-primary-text); letter-spacing: .06em; }
+    .flip:hover { background: var(--luna-list-tools-primary-fill-hover); }
+    .cmp .keeps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+    .cmp .keeps button { height: 28px; background: var(--act); box-shadow: inset 0 0 0 var(--stroke) var(--act-edge); border-radius: var(--luna-list-footer-action-radius);
+      color: var(--luna-list-footer-heading); padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cmp .keeps button:hover { filter: brightness(1.15); }
 
-    .opts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--dim); font-size: 12px; }
+    /* ---- options and messages ---- */
+    .opts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--label); }
     .opts label { display: flex; align-items: center; gap: 4px; color: var(--text); }
-    .opts input { accent-color: var(--orange); }
-    .opts select { margin-left: auto; background: var(--raised); color: var(--text); border: 1px solid var(--line2); border-radius: 4px; padding: 4px 6px; }
-    #msg { font-size: 12px; color: var(--dim); white-space: pre-line; overflow-wrap: anywhere; min-height: 32px; }
+    .opts input { accent-color: var(--act); }
+    .opts select { margin-left: auto; height: 24px; background: var(--field); color: var(--text); border: var(--stroke) solid var(--L); border-radius: var(--r); padding: 0 6px; }
+    #msg { font-weight: 400; color: var(--dim); white-space: pre-line; overflow-wrap: anywhere; min-height: 32px; }
     #msg.bad { color: var(--bad); }
     #details .dbar { display: flex; gap: 12px; }
-    #details button.link { background: none; border: 0; padding: 2px 0; color: var(--dim); font: inherit; font-size: 11px; text-decoration: underline; cursor: pointer; }
+    #details button.link { padding: 2px 0; color: var(--dim); text-decoration: underline; }
+    #details button.link:hover { color: var(--text); }
     #details #copyDetails, #details pre { display: none; }
     #details.open #copyDetails { display: inline; }
-    #details.open pre { display: block; max-height: 220px; overflow: auto; margin: 4px 0 0; padding: 6px; background: #111114; border-radius: 3px; font: 10px/1.35 Menlo, monospace; color: #b8b8c0; white-space: pre; user-select: text; }
-    #build { font-size: 11px; color: #5c5c64; padding: 0 10px 10px; }
+    #details.open pre { display: block; max-height: 220px; overflow: auto; margin: 4px 0 0; padding: 6px; background: var(--well); border: var(--stroke) solid var(--L); border-radius: var(--r);
+      font: 400 10px/1.35 Menlo, monospace; color: var(--dim); white-space: pre; user-select: text; }
+    #build { font-weight: 400; color: #5E666C; padding: 0 var(--luna-list-tools-inset) var(--luna-list-tools-inset); }
     body.busy button, body.busy select, body.busy input { pointer-events: none; }
     body.busy .favs, body.busy .lower, body.busy .ins { opacity: .7; }
   </style>
@@ -149,9 +201,9 @@
 
   <section class="rowsec" data-role="eq">
     <div class="bar"><span class="t cond">EQ</span><span class="r where"></span>
-      <span class="navs">
-        <button class="prev" aria-label="Previous EQ favourite" title="Previous favourite (← when this row is selected)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button class="next" aria-label="Next EQ favourite" title="Next favourite (→ when this row is selected)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <span class="navs" role="group" aria-label="Step favourites">
+        <button type="button" class="prev" aria-label="Previous EQ favourite" title="Previous favourite (← when this row is selected)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="next" aria-label="Next EQ favourite" title="Next favourite (→ when this row is selected)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </span>
     </div>
     <div class="ins"></div>
@@ -169,9 +221,9 @@
   </section>
   <section class="rowsec" data-role="dyn">
     <div class="bar"><span class="t cond">COMPRESSOR</span><span class="r where"></span>
-      <span class="navs">
-        <button class="prev" aria-label="Previous compressor favourite" title="Previous favourite (← when this row is selected)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button class="next" aria-label="Next compressor favourite" title="Next favourite (→ when this row is selected)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <span class="navs" role="group" aria-label="Step favourites">
+        <button type="button" class="prev" aria-label="Previous compressor favourite" title="Previous favourite (← when this row is selected)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="next" aria-label="Next compressor favourite" title="Next favourite (→ when this row is selected)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </span>
     </div>
     <div class="ins"></div>

@@ -327,6 +327,8 @@ async function drawPicker() {
   $('tabMapped').textContent = `Mapped ${ROW[role].plural}`;
   $('tabMapped').classList.toggle('on', picker.tab === 'mapped');
   $('tabAll').classList.toggle('on', picker.tab === 'all');
+  $('tabMapped').setAttribute('aria-pressed', String(picker.tab === 'mapped'));
+  $('tabAll').setAttribute('aria-pressed', String(picker.tab === 'all'));
   const qs = $('search').value.trim().toLowerCase();
   const list = $('list');
   const taken = new Set(favLists.get(role));
